@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Deva 💜</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#e6ccff,#f5e9ff);
+  font-family:Poppins,Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* CONFETTI */
+#confetti-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{
+  from{top:-10px;opacity:1}
+  to{top:110vh;opacity:0}
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  width:90%;
+  max-width:360px;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  display:none;
+  position:relative;
+  z-index:2;
+}
+.card.active{display:block;}
+
+button{
+  margin-top:20px;
+  padding:10px 24px;
+  border:none;
+  border-radius:20px;
+  background:#9d4edd;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* FOTO */
+.photo{
+  width:100%;
+  height:380px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(157,78,221,.5);
+  margin-bottom:12px;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===================== */
+/* CREAM TIER CAKE */
+/* ===================== */
+.cake{
+  width:260px;
+  margin:35px auto;
+  position:relative;
+}
+
+/* TOPPER */
+.topper{
+  position:absolute;
+  top:-95px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  border:3px solid #9d4edd;
+  padding:6px 22px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  box-shadow:0 8px 15px rgba(0,0,0,.2);
+}
+
+/* CANDLE */
+.candle{
+  width:6px;
+  height:38px;
+  background:repeating-linear-gradient(
+    45deg,#ffd166,#ffd166 4px,#fff 4px,#fff 8px
+  );
+  margin:0 auto 8px;
+  border-radius:4px;
+  position:relative;
+}
+
+.flame{
+  width:14px;
+  height:20px;
+  background:radial-gradient(circle at 30% 30%, #fff, orange, red);
+  border-radius:50%;
+  position:absolute;
+  top:-18px;
+  left:-4px;
+  animation:flicker .8s infinite;
+}
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* TIERS */
+.tier{
+  margin:0 auto;
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+/* CREAM DRIP */
+.tier::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:24px;
+  background:rgba(255,255,255,.65);
+  border-radius:0 0 20px 20px;
+}
+
+/* TOP */
+.tier.top{
+  width:140px;
+  height:70px;
+  background:linear-gradient(#e0aaff,#c77dff);
+  z-index:3;
+}
+
+/* MIDDLE */
+.tier.middle{
+  width:190px;
+  height:80px;
+  background:linear-gradient(#cdb4ff,#9d4edd);
+  margin-top:-14px;
+  z-index:2;
+}
+
+/* BOTTOM */
+.tier.bottom{
+  width:240px;
+  height:95px;
+  background:linear-gradient(#b8e0ff,#74c0fc);
+  margin-top:-14px;
+  z-index:1;
+}
+
+/* BASE */
+.cake-base{
+  width:260px;
+  height:18px;
+  background:#ddd;
+  border-radius:50%;
+  margin:10px auto 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="confetti-bg"></div>
+
+<!-- PAGE 1 -->
+<div class="card active" id="page1">
+  <h2>Hai Deva 💜</h2>
+  <p>Ada sesuatu yang spesial buat kamu…</p>
+  <button onclick="nextPage(2)">Lanjut ✨</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+  <h2>Sedikit lagi 🎁</h2>
+  <p>Pastikan kamu siap ya ✨</p>
+  <button onclick="nextPage(3)">Buka Kejutan 🎉</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card" id="page3">
+  <div class="photo">
+    <img src="WhatsApp Image 2025-12-16 at 23.53.52.jpeg" alt="Deva">
+  </div>
+
+  <h2>🎉 Happy Birthday 🎉</h2>
+  <h3>Deva Riskia Ningsi 💜</h3>
+
+  <div class="cake">
+
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+
+    <div class="tier top"></div>
+    <div class="tier middle"></div>
+    <div class="tier bottom"></div>
+
+    <div class="cake-base"></div>
+  </div>
+
+  <p>
+    Semoga hari ini penuh senyum,<br>
+    kebahagiaan, dan mimpi indah ✨
+  </p>
+</div>
+
+<audio id="music" preload="auto" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6e8c9b8c0b.mp3">
+</audio>
+
+<script>
+const music=document.getElementById("music");
+
+function nextPage(n){
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+  if(n===3){ music.play().catch(()=>{}); }
+}
+
+/* CONFETTI */
+const bg=document.getElementById("confetti-bg");
+for(let i=0;i<40;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDelay=Math.random()*6+"s";
+  c.style.background=["#9d4edd","#c77dff","#e0aaff"][Math.floor(Math.random()*3)];
+  bg.appendChild(c);
+}
+</script>
+
+</body>
+</html>
